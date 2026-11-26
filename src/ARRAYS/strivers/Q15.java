@@ -4,46 +4,42 @@ import java.util.Arrays;
 
 public class Q15 {
 
-    static void swap(int[] arr, int i, int j) {
+    static void swap(int[] arr, int a, int b) {
 
-        int temp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = temp;
+        int temp = arr[a];
+        arr[a] = arr[b];
+        arr[b] = temp;
     }
 
-    static void reverse(int[] arr, int i, int j) {
 
-        while (i < j) {
+    static void reverse(int[] arr, int left, int right) {
 
-            swap(arr, i, j);
-            i++;
-            j--;
+        while (left < right) {
+
+            swap(arr, left, right);
+            left++;
+            right--;
         }
     }
 
-    static int findGreaterClosest(int[] arr, int index) {
+
+    static int findFirstGreatestElementOfBreakingPoint(int[] arr, int target) {
 
         int n = arr.length;
+        int greaterIndex = -1;
 
-        if (index <= 0 || index >= n) return -1;
-        int target = arr[index - 1];
-        int closest = Integer.MAX_VALUE;
-        int closestIndex = -1;
+        for (int i = n - 1; i >= 0; i--) {
 
-        for (int j = index; j < n; j++) {
+            if (arr[i] > target) {
 
-            if (arr[j] > target && arr[j] <= closest) {
+                greaterIndex = i;
+                break;
 
-                closest = arr[j];
-                closestIndex = j;
             }
-
 
         }
 
-        return closestIndex;
-
-
+        return greaterIndex;
     }
 
 
@@ -53,32 +49,37 @@ public class Q15 {
         //Space Complexity (SC): O(1)
 
         int n = nums.length;
-        int breakPoint = -1;
 
-        for (int i = n - 1; i > 0; i--) {
+        int breakingPoint = -1;
 
-            if (nums[i] > nums[i - 1]) {           // If nums[i] > nums[i-1], it means this permutation has a next greater permutation.
+        for (int i = n - 2; i >= 0; i--) {
 
-                breakPoint = i;
+            if (nums[i] < nums[i + 1]) {
+
+                breakingPoint = i;
                 break;
-
             }
+
         }
 
 
-        if (breakPoint != -1) {
+        if (breakingPoint != -1) {
 
-            int swappingIndex = findGreaterClosest(nums, breakPoint);
+            int greatest =findFirstGreatestElementOfBreakingPoint(nums,nums[breakingPoint]);
 
-            swap(nums, breakPoint - 1, swappingIndex);
+            swap(nums,breakingPoint,greatest);
+            reverse(nums,breakingPoint+1,n-1);
 
-            reverse(nums, breakPoint, n - 1);
+
         } else {
 
-            reverse(nums, 0, n - 1);
+            reverse(nums,0,n-1);
+
+
         }
 
-        System.out.println(Arrays.toString(nums));
+
+
 
 
     }
@@ -88,5 +89,6 @@ public class Q15 {
 
         int[] arr = {1, 3, 2};
         nextPermutation(arr);
+        System.out.println(Arrays.toString(arr));
     }
 }
