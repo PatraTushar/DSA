@@ -1,86 +1,49 @@
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 
 public class dsaPractice {
 
-    static void swap(int[] arr, int a, int b) {
 
-        int temp = arr[a];
-        arr[a] = arr[b];
-        arr[b] = temp;
-    }
-
-
-    static void reverse(int[] arr, int left, int right) {
-
-        while (left < right) {
-
-            swap(arr, left, right);
-            left++;
-            right--;
-        }
-    }
-
-
-    static int findFirstGreatestElementOfBreakingPoint(int[] arr, int target) {
-
-        int n = arr.length;
-        int greaterIndex = -1;
-
-        for (int i = n - 1; i >= 0; i--) {
-
-            if (arr[i] > target) {
-
-                greaterIndex = i;
-                break;
-
-            }
-
-        }
-
-        return greaterIndex;
-    }
-
-    static void nextPermutation(int[] nums) {
+    static int longestConsecutiveSubsequence(int[] nums) {
 
         int n = nums.length;
+        HashSet<Integer> set=new HashSet<>();
+        int longest=0;
 
-        int breakingPoint = -1;
+        for (int ele:nums){
 
-        for (int i = n - 2; i >= 0; i--) {
+            set.add(ele);
 
-            if (nums[i] < nums[i + 1]) {
+        }
 
-                breakingPoint = i;
-                break;
+        for (int i = 0; i < n; i++) {
+
+            int curr=nums[i];
+            int length=0;
+
+            while (set.contains(curr)){
+
+                length++;
+                curr++;
             }
 
-        }
-
-
-        if (breakingPoint != -1) {
-
-            int greatest =findFirstGreatestElementOfBreakingPoint(nums,nums[breakingPoint]);
-
-            swap(nums,breakingPoint,greatest);
-            reverse(nums,breakingPoint+1,n-1);
-
-
-        } else {
-
-            reverse(nums,0,n-1);
+            longest=Math.max(length,longest);
 
 
         }
 
-        System.out.println(Arrays.toString(nums));
-
-
+        return longest;
     }
+
 
     public static void main(String[] args) {
 
-        int[] arr={1,2,3};
-        nextPermutation(arr);
+        int[] arr = {102, 4, 100, 1, 101, 3, 2, 1, 1};
+        System.out.println(longestConsecutiveSubsequence(arr));
+
+
     }
 
 }
