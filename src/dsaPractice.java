@@ -8,31 +8,32 @@ public class dsaPractice {
 
     static int longestConsecutiveSubsequence(int[] nums) {
 
-        int n = nums.length;
-        HashSet<Integer> set=new HashSet<>();
-        int longest=0;
 
-        for (int ele:nums){
+        HashSet<Integer> set = new HashSet<>();
+        int longest = 0;
+
+        for (int ele : nums) {
 
             set.add(ele);
 
         }
 
-        for (int i = 0; i < n; i++) {
+       for (int ele:set){
 
-            int curr=nums[i];
-            int length=0;
+           if (!set.contains(ele-1)){
 
-            while (set.contains(curr)){
+               int curr=ele;
+               int length=0;
 
-                length++;
-                curr++;
-            }
+               while (set.contains(curr)){
 
-            longest=Math.max(length,longest);
+                   length++;
+                   curr++;
+               }
 
-
-        }
+               longest=Math.max(longest,length);
+           }
+       }
 
         return longest;
     }

@@ -54,24 +54,21 @@ public class Q17 {
         }
 
 
-        for (int ele : set) {
+        for (int ele:set){
 
             if (!set.contains(ele-1)){
 
                 int curr=ele;
-                int count=1;
+                int length=0;
 
-                while (set.contains(curr+1)){
+                while (set.contains(curr)){
 
-                    count++;
+                    length++;
                     curr++;
                 }
 
-                longest=Math.max(count,longest);
-
-
+                longest=Math.max(longest,length);
             }
-
         }
 
         return longest;
