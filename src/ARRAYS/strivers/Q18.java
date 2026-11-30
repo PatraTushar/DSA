@@ -172,6 +172,8 @@ public class Q18 {
 
     public static void main(String[] args) {
 
+        // leeTCode->73
+
         int[][] arr = {{1, 1, 1}, {1, 0, 1}, {1, 1, 1}};
         setMatrixZeroes(arr);
         int[][] arr1 = {{1, 1, 1}, {1, 0, 1}, {1, 1, 1}};

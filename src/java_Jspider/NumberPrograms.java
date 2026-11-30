@@ -310,17 +310,17 @@ public class NumberPrograms {
 
         if (num == 0) return "0";
 
-        String binary = "";
+        StringBuilder binary = new StringBuilder();
 
         while (num > 0) {
 
-            int rem = num % 10;
-            binary += rem;
-            num /= 10;
+            int rem = num % 2;
+            binary .append(rem);
+            num /= 2;
 
         }
 
-        return binary;
+        return binary.reverse().toString();
 
     }
 
@@ -348,8 +348,8 @@ public class NumberPrograms {
 
         while (num > 0) {
 
-
-            countOnes += num % 2;
+            int lastDigit=num%2;
+            countOnes += lastDigit;
             num /= 2;
 
         }
