@@ -69,6 +69,45 @@ public class BankAccount {
     }
 
 
+    public void deposit(double amount){
+
+        if (amount>0){
+
+            currentBalance+=amount;
+
+            System.out.println("Amount deposited successfully");
+            System.out.println("Updated Balance: " + currentBalance);
+        }
+
+        else System.out.println("Enter a valid deposit amount");
+    }
+
+    public void withdraw(double amount){
+
+        if (amount<=0)   System.out.println("Enter a valid withdrawal amount");
+
+        else if (currentBalance>=amount){
+
+            currentBalance-=amount;
+
+            System.out.println("Withdrawal successful");
+            System.out.println("Updated Balance: " + currentBalance);
+
+
+        }
+
+        else  System.out.println("Insufficient Balance");
+
+    }
+
+
+    public void checkBalance(){
+
+        System.out.println("Current Balance: " + currentBalance);
+
+
+    }
+
     void printDetails() {
 
         System.out.println(" Bank Name :" + BANK_NAME);
