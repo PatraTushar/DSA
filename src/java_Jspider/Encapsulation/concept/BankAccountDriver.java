@@ -1,7 +1,5 @@
 package java_Jspider.Encapsulation.concept;
 
-import java_Jspider.Encapsulation.concept.BankAccount;
-
 import java.util.Scanner;
 
 public class BankAccountDriver {
@@ -14,37 +12,40 @@ public class BankAccountDriver {
 
         System.out.println(" Enter To Indian Banking ");
         System.out.println(" welcome to the LOGIN APPLICATION ");
-        System.out.println(" Enter Your Mobile Number ");
+        System.out.print(" Enter Your Mobile Number : ");
         long number=sc.nextLong();
 
         if (ValidationLayer.validateMobileNumber(number)){
 
             int otp=ValidationLayer.generateOTP();
+            System.out.println(" The OTP is "+otp);
 
-            System.out.println(" Enter OTP ");
+            System.out.print(" Enter OTP : ");
             int displayedOTP=sc.nextInt();
 
 
             if (otp==displayedOTP){
 
-                System.out.println(" Enter the accountHolderName ");
+                System.out.print(" Enter the accountHolderName : ");
                 String name = sc.next();
 
-                System.out.println(" Enter Account Number ");
+                System.out.print(" Enter Account Number : ");
                 long accNumber = sc.nextLong();
 
-                System.out.println(" Enter Account Type ");
-                String accType = sc.next();
+                System.out.print(" Enter Account Type : ");
+                int type=sc.nextInt();
+                String accType = ValidationLayer.accountType(type);
+                System.out.println(" Account Type is : "+accType);
 
-                System.out.println(" Enter current Balance ");
+                System.out.print(" Enter current Balance : ");
                 double balance = sc.nextDouble();
 
-                System.out.println(" Enter Mobile Number ");
+                System.out.print(" Enter Mobile Number : ");
                 long mobileNumber = sc.nextLong();
 
                 BankAccount acc = new BankAccount(name, accNumber, accType, balance, mobileNumber);
 
-                System.out.println(" Account Registered Successfully ");
+                System.out.println(" Account Registered Successfully : ");
                 System.out.println(" Welcome @ "+name);
 
 
