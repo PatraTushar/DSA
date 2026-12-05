@@ -9,59 +9,119 @@ public class BankAccountDriver {
     public static void main(String[] args) {
 
 
-        Scanner sc=new Scanner(System.in);
-        BankAccount acc=new BankAccount("Ravi Kumar",1234567890L,"savings",1000,9756373221L);
+        Scanner sc = new Scanner(System.in);
 
-        while (true){
 
-            System.out.println("\n===== ICICI BANK =====");
-            System.out.println("1. Deposit");
-            System.out.println("2. Withdraw");
-            System.out.println("3. Check Balance");
-            System.out.println("4. Account Details");
-            System.out.println("5. Logout");
+        System.out.println(" Enter To Indian Banking ");
+        System.out.println(" welcome to the LOGIN APPLICATION ");
+        System.out.println(" Enter Your Mobile Number ");
+        long number=sc.nextLong();
 
-            System.out.print("Enter your choice: ");
-            int choice = sc.nextInt();
+        if (ValidationLayer.validateMobileNumber(number)){
 
-            switch (choice) {
+            int otp=ValidationLayer.generateOTP();
 
-                case 1:
-                    System.out.print("Enter deposit amount: ");
-                    double depositAmount = sc.nextDouble();
+            System.out.println(" Enter OTP ");
+            int displayedOTP=sc.nextInt();
 
-                    acc.deposit(depositAmount);
-                    break;
 
-                case 2:
-                    System.out.print("Enter withdrawal amount: ");
-                    double withdrawAmount = sc.nextDouble();
+            if (otp==displayedOTP){
 
-                    acc.withdraw(withdrawAmount);
-                    break;
+                System.out.println(" Enter the accountHolderName ");
+                String name = sc.next();
 
-                case 3:
-                    acc.checkBalance();
-                    break;
+                System.out.println(" Enter Account Number ");
+                long accNumber = sc.nextLong();
 
-                case 4:
-                    acc.printDetails();
-                    break;
+                System.out.println(" Enter Account Type ");
+                String accType = sc.next();
 
-                case 5:
-                    System.out.println("Thank you for using ICICI Bank");
-                    sc.close();
-                    return;
+                System.out.println(" Enter current Balance ");
+                double balance = sc.nextDouble();
 
-                default:
-                    System.out.println("Invalid choice");
+                System.out.println(" Enter Mobile Number ");
+                long mobileNumber = sc.nextLong();
+
+                BankAccount acc = new BankAccount(name, accNumber, accType, balance, mobileNumber);
+
+                System.out.println(" Account Registered Successfully ");
+                System.out.println(" Welcome @ "+name);
+
+
+
+                while (true) {
+
+                    System.out.println("\n===== ICICI BANK =====");
+                    System.out.println("1. Deposit");
+                    System.out.println("2. Withdraw");
+                    System.out.println("3. Check Balance");
+                    System.out.println("4. Account Details");
+                    System.out.println("5. Logout");
+
+                    System.out.print("Enter your choice: ");
+                    int choice = sc.nextInt();
+
+                    switch (choice) {
+
+                        case 1:
+                            System.out.print("Enter deposit amount: ");
+                            double depositAmount = sc.nextDouble();
+
+                            acc.deposit(depositAmount);
+                            break;
+
+                        case 2:
+                            System.out.print("Enter withdrawal amount: ");
+                            double withdrawAmount = sc.nextDouble();
+
+                            acc.withdraw(withdrawAmount);
+                            break;
+
+                        case 3:
+                            acc.checkBalance();
+                            break;
+
+                        case 4:
+                            acc.printDetails();
+                            break;
+
+                        case 5:
+                            System.out.println("Thank you for using ICICI Bank");
+                            sc.close();
+                            return;
+
+                        default:
+                            System.out.println("Invalid choice");
+                    }
+                }
+
+
+
+
+
+
+
             }
+
+
+
+
+
         }
 
 
 
 
-        }
+
+
+
+
+
+
+
+
 
     }
+
+}
 
