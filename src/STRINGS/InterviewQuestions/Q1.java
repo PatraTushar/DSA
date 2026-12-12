@@ -55,3 +55,33 @@ public class Q1 {
 
     }
 }
+
+
+/*
+ * INTUITION:
+ *
+ * 1. Use two pointers:
+ *    - i: Reads the characters and counts consecutive occurrences.
+ *    - index: Writes the compressed characters into the same array.
+ *
+ * 2. Traverse the array and identify groups of consecutive
+ *    identical characters.
+ *
+ * 3. For each group:
+ *    - Store the character at chars[index].
+ *    - If its count is greater than 1, convert the count into
+ *      a String and store each digit in the array.
+ *
+ * 4. Continue until all characters are processed.
+ *
+ * 5. Return index, which represents the length of the
+ *    compressed array.
+ *
+ * NOTE:
+ * We use the same input array for reading and writing,
+ * so no extra array is required.
+ *
+ * Time Complexity: O(n)
+ * Space Complexity: O(1) auxiliary space
+ */
+
