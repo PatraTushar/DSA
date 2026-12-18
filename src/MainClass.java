@@ -1,45 +1,38 @@
 
-class A {
 
-    int i;
 
-    public A(int i) {
+class myThread extends Thread {
 
-        this.i = i;
+    @Override
+    public void run() {
+
+        for (int i = 0; i < 10; i++) {
+
+            System.out.println(" child thread is executing ");
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
     }
 }
-
-
-class B extends A {
-
-    int j;
-
-    public B(int i, int j) {
-
-        super(i);
-        this.j = j;
-    }
-}
-
-
-class C extends B {
-
-    int k;
-
-    public C(int i, int j, int k) {
-
-        super(i, j);
-        this.k = k;
-
-    }
-}
-
 
 public class MainClass {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
 
-        C c = new C(10, 20, 30);
+
+        myThread t = new myThread();
+        // t.start();
+        t.run();
+
+        for (int i = 0; i < 10; i++) {
+
+            System.out.println(" main thread is executing ");
+            Thread.sleep(2000);
+        }
     }
 
 

@@ -30,3 +30,7 @@ public class myThreadDemo {
 
     }
 }
+
+
+// "When we call start() on a Thread object, the JVM creates a new thread (child thread) and internally invokes its run() method.
+// This allows the child thread and the main thread to execute concurrently."
