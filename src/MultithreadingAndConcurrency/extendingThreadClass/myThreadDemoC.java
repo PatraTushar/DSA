@@ -44,3 +44,10 @@ public class myThreadDemoC {
 // Since the original start() method is not called, no new thread is created.
 // Therefore, only the main thread exists, and the run() method is not automatically executed."
 
+
+
+// When you override start() method:
+//- The child class provides its own implementation.
+//- The parent class's implementation is not executed automatically.
+//- The child class's implementation executes when the method is called on the child object(Thread object).
+
