@@ -34,6 +34,8 @@ public class ThreadPriorityDemo {
 
 
 
-// The output we expected was 10 times child thread followed by 10 times main thread as we have set the priority of myThreadA obj to 8 which is greater than default priority i.e. 5 bt we are not getting the output because some platforms won't provide proper support for thread priorities
+// The output we expected was 10 times child thread followed by 10 times main thread
+// as we have set the priority of myThreadA obj to 8 which is greater than default priority i.e. 5
+// bt we are not getting the output because some platforms won't provide proper support for thread priorities
 // There is no problem in our code the problem is on underlying os
 
