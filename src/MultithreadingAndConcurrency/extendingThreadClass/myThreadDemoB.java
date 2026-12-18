@@ -16,4 +16,4 @@ public class myThreadDemoB {
 }
 
 
-// “If you are not overriding run(), JVM will call Thread class run() method which has no implementation”
+ // If we do not override run(), JVM invokes the inherited Thread class run() method, which does nothing by default.
