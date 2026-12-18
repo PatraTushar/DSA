@@ -24,11 +24,11 @@ public class ThreadDemoA {
         t1.start();
       // t1.run();
 //
-//        Thread t2 = new Thread(obj);
-//        t2.start();
-//        t2.run();
-//
-    //  obj.run();
+       Thread t2 = new Thread(obj);
+         //  t2.start();
+         // t2.run();
+
+         // obj.run();
         // obj.start();
 
 
