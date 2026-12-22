@@ -1,38 +1,42 @@
 
 
-
 class myThread extends Thread {
+
+    static Thread mt;
+
 
     @Override
     public void run() {
 
         for (int i = 0; i < 10; i++) {
 
+            try {
+                mt.join();
+            } catch (Exception e) {
+            }
+
             System.out.println(" child thread is executing ");
 
-            try {
-                Thread.sleep(2000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
         }
     }
 }
 
 public class MainClass {
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws Exception {
 
+        myThread.mt = Thread.currentThread();
 
-        myThread t = new myThread();
-        // t.start();
-        t.run();
+        myThread t1 = new myThread();
+        t1.start();
+
 
         for (int i = 0; i < 10; i++) {
 
             System.out.println(" main thread is executing ");
-            Thread.sleep(2000);
         }
+
+
     }
 
 

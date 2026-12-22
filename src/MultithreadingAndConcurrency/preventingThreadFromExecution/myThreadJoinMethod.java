@@ -59,3 +59,14 @@ class myThreadA extends Thread {
 
 
 //Child thread: The programmer needs to create a thread object and call start() to start a new thread of execution.
+
+
+
+// - Inside which thread join() is called → That thread will wait.
+//- On which thread object join() is called → That thread's completion is awaited; it continues executing.
+
+
+// Code	Who waits?
+//obj.join() called by main	Main thread waits
+//t1.join() called by t2	t2 waits
+//t2.join() called by t1	t1 waits
