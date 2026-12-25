@@ -34,7 +34,7 @@ class Producer extends Thread {
     }
 }
 
-class Consumer extends Thread {
+class  Consumer extends Thread {
     Shared obj;
 
     Consumer(Shared obj) {
