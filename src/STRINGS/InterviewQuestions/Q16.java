@@ -71,8 +71,35 @@ public class Q16 {
 }
 
 
-// 👉 For every pair of two different characters (first, second),
-//we try to find a substring where:
+// INTUITION:
 //
-//both characters appear at least once
-//and the value (count of first − count of second) is maximum
+// For every pair of two different characters (first, second),
+// we try to find a substring where:
+//
+// 1. Both characters appear at least once.
+// 2. The frequency of first character should be maximum.
+// 3. The frequency of second character should be minimum.
+//
+// Variance = firstCount - secondCount
+//
+// We use two variables:
+// firstCount  -> Counts occurrences of the first character.
+// secondCount -> Counts occurrences of the second character.
+//
+// We traverse the string and update these two counts.
+//
+// If secondCount > firstCount:
+// It means the current difference becomes negative.
+// So, we reset both counters to 0 and start looking for
+// a better substring.
+//
+// We also maintain a boolean variable pastSecond:
+// It helps us handle the case where we reset the counters
+// but still need to consider a substring containing
+// at least one occurrence of the second character.
+//
+// Whenever both characters are present, we calculate
+// firstCount - secondCount and update the maximum variance.
+//
+// We repeat this process for every possible pair of
+// different characters and return the maximum variance.

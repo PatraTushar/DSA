@@ -2,51 +2,74 @@ package STRINGS.InterviewQuestions;
 
 public class Q15 {
 
-    static boolean buddyStrings(String s, String goal) {
+    static boolean checkFreq(String s) {
+        int n = s.length();
+        int[] freq = new int[26];
+
+        for (int i = 0; i < n; i++) {
+
+            char ch = s.charAt(i);
+            freq[ch - 'a']++;
+
+            if (freq[ch - 'a'] >= 2) return true;
+        }
+
+        return false;
+
+
+    }
+
+
+    static boolean canSwap(String s, String goal) {
+
+        int length = s.length();
+        int numberOfSwaps = 0;
+        int firstIndex = -1;
+        int secondIndex = -1;
+
+        for (int i = 0; i < length; i++) {
+
+            if (s.charAt(i) != goal.charAt(i)) {
+
+                numberOfSwaps++;
+
+                if (numberOfSwaps == 1) firstIndex = i;
+
+                else if (numberOfSwaps == 2) secondIndex = i;
+
+            }
+        }
+
+        return numberOfSwaps == 2 && s.charAt(firstIndex) == goal.charAt(secondIndex) && s.charAt(secondIndex) == goal.charAt(firstIndex);
+    }
+
+    public static boolean buddyStrings(String s, String goal) {
 
         // Time Complexity: O(n)
         // Space Complexity: O(1)
 
-        int n = s.length();
+        int m = s.length();
+        int n = goal.length();
 
-        if (s.length() != goal.length()) return false;
+        if (m != n) return false;
 
         if (s.equals(goal)) {
-            int[] freq = new int[26];
 
-            for (int i = 0; i < n; i++) {
+            if (checkFreq(s)) return true;
 
-                char ch = s.charAt(i);
+        } else {
 
-                freq[ch - 'a']++;
-
-                if (freq[ch - 'a'] > 1) return true;
+            return canSwap(s, goal);
 
 
-            }
         }
 
 
-        int index1 = -1;
-        int index2 = -1;
-
-
-        for (int i = 0; i < n; i++) {
-
-            if (s.charAt(i)!=goal.charAt(i)){
-
-                if (index1==-1) index1=i;
-                else if (index2==-1)index2=i;
-                else return false;
-            }
-        }
-
-        if (index2==-1) return false;
-
-        return s.charAt(index1)==goal.charAt(index2) &&s.charAt(index2)==goal.charAt(index1);
+        return false;
 
 
     }
+
 
     public static void main(String[] args) {
 
@@ -57,3 +80,35 @@ public class Q15 {
         System.out.println(buddyStrings(s, goal));
     }
 }
+
+
+// INTUITION:
+//
+// We need to check whether we can make string s equal to goal
+// by swapping exactly two characters in s.
+//
+// There are two possible cases:
+//
+// CASE 1: If both strings are already equal:
+//
+// We need at least one duplicate character.
+// Because swapping two identical characters will keep
+// the string unchanged.
+//
+// So, we use checkFreq() to check whether any character
+// appears at least twice.
+//
+// CASE 2: If both strings are different:
+//
+// We find the positions where characters in s and goal differ.
+//
+// If exactly two positions are different:
+// Store those two indexes.
+//
+// Now check whether swapping the characters at those
+// two positions in s makes it equal to goal.
+//
+// If yes, return true; otherwise, return false.
+//
+// If the number of different positions is not exactly two,
+// return false.
