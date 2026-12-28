@@ -6,7 +6,7 @@ class Shared {
         System.out.println(Thread.currentThread().getName() + " producing ");
 
         try {
-            wait();
+            wait(); // wait(); // Compiler treats it as this.wait()
         } catch (Exception e) {
         }
 
