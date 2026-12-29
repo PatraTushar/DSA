@@ -22,32 +22,32 @@ public class Q16 {
 
                 if (freq[first - 'a'] == 0 || freq[second - 'a'] == 0) continue;
 
-                int firstCount=0;
-                int secondCount=0;
+                int firstCount = 0;
+                int secondCount = 0;
 
-                boolean pastSecond=false;
+                boolean pastSecond = false;
 
-                for (char ch:s.toCharArray()){
+                for (char ch : s.toCharArray()) {
 
-                    if (ch==first) firstCount++;
+                    if (ch == first) firstCount++;
 
-                     if (ch==second) secondCount++;
+                    if (ch == second) secondCount++;
 
-                    if (secondCount>0) result=Math.max(result,firstCount-secondCount);
+                    if (secondCount > 0) result = Math.max(result, firstCount - secondCount);
 
                     else {
 
-                        if (pastSecond){
+                        if (pastSecond) {
 
-                            result=Math.max(result,firstCount-1);
+                            result = Math.max(result, firstCount - 1);
                         }
                     }
 
-                    if (secondCount>firstCount){
-                        secondCount=0;
-                        firstCount=0;
+                    if (secondCount > firstCount) {
+                        secondCount = 0;
+                        firstCount = 0;
 
-                        pastSecond=true;
+                        pastSecond = true;
                     }
                 }
 

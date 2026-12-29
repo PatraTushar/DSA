@@ -36,9 +36,13 @@ public class ThreadDemoA {
 }
 
 
-// When we create a Thread object without a Runnable target and call start(),
-// a new child thread is created, but no task is executed.
-// When we pass a Runnable object to the Thread constructor and call start(),
-// a new child thread is created, and the Runnable's run() method is executed.
-// Calling run() directly executes it like a normal method in the main thread;
-// no new child thread is created. Runnable does not have a start() method.
+// 1. Without Runnable target:
+// When we don't pass a Runnable target and call t.start(), a new child thread is created,
+// and the Thread class's run() method is executed. Its default implementation does not perform any task.
+
+
+//2. With Runnable target:
+// When we pass a Runnable object to the Thread constructor and call t.start(),
+// a new child thread is created, and the run() method of our Runnable implementation class (myRunnableA) is executed.
+
+
