@@ -70,3 +70,6 @@ class myThreadA extends Thread {
 //obj.join() called by main	Main thread waits
 //t1.join() called by t2	t2 waits
 //t2.join() called by t1	t1 waits
+
+
+// Note:"t.start() starts a new thread of execution, known as a child thread, and t refers to that child thread."

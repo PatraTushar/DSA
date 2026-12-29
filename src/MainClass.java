@@ -1,18 +1,23 @@
 
 
-class myRunnable implements Runnable {
+class myThread extends Thread {
+
+    static Thread mt;
 
     @Override
     public void run() {
+
+
+        try {
+            mt.join();
+        } catch (Exception e) {
+        }
 
         for (int i = 0; i < 10; i++) {
 
             System.out.println(" child thread ");
 
-            try {
-                Thread.sleep(2000);
-            } catch (Exception e) {
-            }
+
         }
     }
 }
@@ -21,16 +26,23 @@ class Test {
 
     public static void main(String[] args) throws Exception {
 
-        myRunnable r = new myRunnable();
+        myThread.mt = Thread.currentThread();
 
-        Thread t = new Thread(r);
+        myThread t = new myThread();
         t.start();
+
+        t.join();
+
 
         for (int i = 0; i < 10; i++) {
 
             System.out.println(" main thread ");
 
-            Thread.sleep(3000);
+            try {
+                Thread.sleep(2000);
+            } catch (Exception e) {
+            }
+
 
         }
 
