@@ -8,56 +8,56 @@ public class Q16 {
         // Space Complexity: O(26) ≈ O(1)**
 
 
+        int n = s.length();
+        int result = 0;
+
         int[] freq = new int[26];
 
-        for (char ch : s.toCharArray()) {
+        for (int i = 0; i < n; i++) {
+            char ch = s.charAt(i);
             freq[ch - 'a']++;
         }
-
-        int result = 0;
 
         for (char first = 'a'; first <= 'z'; first++) {
 
             for (char second = 'a'; second <= 'z'; second++) {
 
-                if (freq[first - 'a'] == 0 || freq[second - 'a'] == 0) continue;
+                if (first == second) continue;
+
+                if (freq[first - 'a'] == 0 || freq[second - 'a'] == 0)
+                    continue;
 
                 int firstCount = 0;
                 int secondCount = 0;
 
-                boolean pastSecond = false;
+                int remainingSecond = freq[second - 'a'];
 
-                for (char ch : s.toCharArray()) {
+                for (int i = 0; i < n; i++) {
+
+                    char ch = s.charAt(i);
 
                     if (ch == first) firstCount++;
 
-                    if (ch == second) secondCount++;
 
-                    if (secondCount > 0) result = Math.max(result, firstCount - secondCount);
-
-                    else {
-
-                        if (pastSecond) {
-
-                            result = Math.max(result, firstCount - 1);
-                        }
+                    else if (ch == second) {
+                        secondCount++;
+                        remainingSecond--;
                     }
 
-                    if (secondCount > firstCount) {
-                        secondCount = 0;
+                    if (secondCount > 0 && firstCount > secondCount) {
+                        result = Math.max(result, firstCount - secondCount);
+                    } else if (firstCount < secondCount && remainingSecond > 0) {
                         firstCount = 0;
-
-                        pastSecond = true;
+                        secondCount = 0;
                     }
                 }
-
-
             }
         }
 
         return result;
-
     }
+
+
 
     public static void main(String[] args) {
 
@@ -71,35 +71,14 @@ public class Q16 {
 }
 
 
-// INTUITION:
-//
-// For every pair of two different characters (first, second),
-// we try to find a substring where:
-//
-// 1. Both characters appear at least once.
-// 2. The frequency of first character should be maximum.
-// 3. The frequency of second character should be minimum.
-//
-// Variance = firstCount - secondCount
-//
-// We use two variables:
-// firstCount  -> Counts occurrences of the first character.
-// secondCount -> Counts occurrences of the second character.
-//
-// We traverse the string and update these two counts.
-//
-// If secondCount > firstCount:
-// It means the current difference becomes negative.
-// So, we reset both counters to 0 and start looking for
-// a better substring.
-//
-// We also maintain a boolean variable pastSecond:
-// It helps us handle the case where we reset the counters
-// but still need to consider a substring containing
-// at least one occurrence of the second character.
-//
-// Whenever both characters are present, we calculate
-// firstCount - secondCount and update the maximum variance.
-//
-// We repeat this process for every possible pair of
-// different characters and return the maximum variance.
+
+// Intuition:
+// 1. First, calculate the frequency of each character in the string.
+// 2. Consider every possible pair of distinct characters because the maximum variance can be formed by any two characters.
+// 3. Check both ordered pairs (a, b) and (b, a) because either character can have the higher frequency.
+// 4. For each pair, traverse the string and maintain the frequency of both characters.
+// 5. Calculate the difference only when both characters are present and firstCount is greater than secondCount.
+// 6. Update the maximum variance whenever we find a larger positive difference.
+// 7. If secondCount becomes greater than firstCount, reset both counts if another occurrence of the second character is available.
+// 8. Use remainingSecond to check whether another occurrence of the second character is available before resetting.
+// 9. Finally, return the maximum variance found across all pairs.
