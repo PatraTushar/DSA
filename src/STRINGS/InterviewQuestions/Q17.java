@@ -41,12 +41,32 @@ public class Q17 {
     static boolean repeatedSubstringPatternI(String s) {
 
         // Time Complexity:  O(n)
-        // Space Complexity: O(n)
+        // Space Complexity: O(1)
 
-        String doubled=s+s;
-        String trimmed=doubled.substring(1,doubled.length()-1);
-        return trimmed.contains(s);
+        int n = s.length();
+        int count = 0;
 
+        for (int i = 1; i < n; i++) {
+
+            char ch = s.charAt(i);
+
+            if (ch == s.charAt(0)) {
+                count = i;
+
+                if (n % count == 0) break;
+
+                count = 0;
+            }
+        }
+
+        if (count == 0) return false;
+
+        for (int i = 0; i < n; i++) {
+
+            if (s.charAt(i) != s.charAt(i % count)) return false;
+        }
+
+        return true;
 
     }
 
