@@ -59,110 +59,108 @@ public class implementationOfLL {
 
         void insert(int idx, int data) {
 
-            if(idx<0 || idx>size){
+            if (idx < 0 || idx > size) {
 
                 throw new IndexOutOfBoundsException(" invalid index ");
 
             }
 
-            if(idx==0){
+            if (idx == 0) {
 
                 insertAtHead(data);
                 return;
             }
 
-            if(idx==size){
+            if (idx == size) {
                 insertAtTail(data);
                 return;
             }
 
 
+            ListNode newListNode = new ListNode(data);
+            ListNode temp = head;
 
-            ListNode newListNode =new ListNode(data);
-            ListNode temp=head;
+            for (int i = 0; i < idx - 1; i++) {
 
-            for(int i=0;i<idx-1;i++){
-
-                temp=temp.next;
+                temp = temp.next;
 
             }
 
-            ListNode afterListNode =temp.next;
-            temp.next= newListNode;
-            newListNode.next= afterListNode;
+            ListNode afterListNode = temp.next;
+            temp.next = newListNode;
+            newListNode.next = afterListNode;
 
             size++;
 
         }
 
-       public int getAt(int idx){
+        public int getAt(int idx) {
 
-            ListNode temp=head;
+            ListNode temp = head;
 
-            if(idx<0 || idx==size){
+            if (idx < 0 || idx == size) {
 
                 throw new IndexOutOfBoundsException(" invalid index ");
 
             }
 
-            for(int i=0;i<idx;i++){
-                temp=temp.next;
+            for (int i = 0; i < idx; i++) {
+                temp = temp.next;
 
             }
 
             return temp.val;
         }
 
-       public void delete(int idx){
+        public void delete(int idx) {
 
-            ListNode temp=head;
+            ListNode temp = head;
 
-            if(idx<0 || idx==size){
+            if (idx < 0 || idx == size) {
                 throw new IndexOutOfBoundsException(" invalid index ");
             }
 
-            if(idx==0){
-                head=head.next;
+            if (idx == 0) {
+                head = head.next;
 
-                if(head==null){
+                if (head == null) {
                     size--;
-                    return ;
+                    return;
                 }
 
                 size--;
                 return;
             }
 
-            for(int i=0;i<idx-1;i++){
+            for (int i = 0; i < idx - 1; i++) {
 
-                temp=temp.next;
+                temp = temp.next;
             }
 
-            temp.next=temp.next.next;
+            temp.next = temp.next.next;
             size--;
 
 
         }
 
-        void display(){
+        void display() {
 
-            ListNode temp=head;
+            ListNode temp = head;
 
-            while (temp!=null){
-                System.out.print(temp.val +" ");
-                temp=temp.next;
+            while (temp != null) {
+                System.out.print(temp.val + " ");
+                temp = temp.next;
             }
 
             System.out.println();
         }
 
 
-
     }
 
     public static void main(String[] args) {
 
-        LinkedList ll=new LinkedList();
+        LinkedList ll = new LinkedList();
         ll.insertAtTail(10);
         ll.insertAtTail(20);
         ll.insertAtTail(30);
@@ -171,17 +169,14 @@ public class implementationOfLL {
         ll.display(); // 10 20 30 40 50
         ll.insertAtHead(100);
         ll.display(); //100 10 20 30 40 50
-        ll.insert(3,500);
+        ll.insert(3, 500);
         ll.display();  //100 10 20 500 30 40 50
         System.out.println(ll.getAt(4)); //30
         ll.delete(5);
         ll.display();  // 100 10 20 500 30 50
 
 
-
-
     }
-
 
 
 }
